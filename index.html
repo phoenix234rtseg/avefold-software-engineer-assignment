@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Sohail | Software Engineer</title>
+  <script>
+    // Apply the saved theme before the page is painted.
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem('profile-theme') === 'dark' ? 'dark' : 'light';
+    } catch (_) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f4f6f8;
+      --surface: #ffffff;
+      --text: #17263c;
+      --muted: #526176;
+      --line: #dce3eb;
+      --soft: #f0f4f8;
+      --accent: #285d94;
+      --primary: #182d49;
+      --primary-text: #ffffff;
+      --shadow: 0 2px 8px rgba(22, 42, 67, .05);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0e1724;
+      --surface: #172438;
+      --text: #edf3fa;
+      --muted: #b3c1d3;
+      --line: #324258;
+      --soft: #203047;
+      --accent: #a5c9f2;
+      --primary: #b8d4ef;
+      --primary-text: #102238;
+      --shadow: 0 2px 8px rgba(0, 0, 0, .18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 20px; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      transition: background .2s, color .2s;
+    }
+    button { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid #548ed0; outline-offset: 4px; }
+    .shell { width: min(100% - 48px, 1040px); margin: 0 auto; }
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .topbar { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.035em; white-space: nowrap; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: #182d49;
+      color: #fff;
+      font-size: .8rem;
+      letter-spacing: -.05em;
+    }
+    .navigation, .nav-links, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .nav-links { gap: 20px; }
+    .nav-links a { color: var(--muted); font-size: .9rem; font-weight: 600; }
+    .nav-links a:hover, .text-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 600;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+    .button:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .button.primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+    .theme-toggle { min-height: 36px; padding: 6px 11px; }
+    main { padding: 38px 0 48px; }
+    .hero, .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      display: flex;
+      align-items: flex-start;
+      gap: 26px;
+      padding: 32px;
+      border-top: 4px solid #182d49;
+    }
+    .avatar {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      background: #182d49;
+      color: #fff;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -.06em;
+    }
+    .hero-content { min-width: 0; }
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 600;
+    }
+    .availability::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #27976a; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 5px 0 2px; font-size: clamp(2.1rem, 5vw, 3.1rem); line-height: 1.15; letter-spacing: -.055em; }
+    .role { margin: 0 0 16px; color: var(--muted); font-size: 1.1rem; }
+    .hero-links { gap: 16px; }
+    .text-link { color: var(--accent); font-size: .95rem; font-weight: 600; }
+    .section { margin-top: 36px; }
+    h2 { margin-bottom: 13px; font-size: 1.45rem; line-height: 1.3; letter-spacing: -.035em; }
+    h3 { margin-bottom: 6px; font-size: 1.12rem; line-height: 1.35; letter-spacing: -.02em; }
+    .copy { margin-bottom: 0; max-width: 78ch; color: var(--muted); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .skill-group { padding: 16px; }
+    .skill-group h3 { margin-bottom: 10px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .skills li {
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--soft);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    .experience { display: flex; align-items: center; gap: 24px; padding: 20px 24px; }
+    .stat { color: var(--accent); font-size: 2.8rem; line-height: 1; font-weight: 700; letter-spacing: -.06em; flex: none; }
+    .experience strong { color: var(--text); }
+    .project-grid, .award-grid { display: grid; gap: 14px; }
+    .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .award-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project, .award { padding: 20px; transition: border-color .2s, box-shadow .2s; }
+    .project:hover, .award:hover { border-color: var(--accent); }
+    .project .copy { margin-top: 4px; overflow-wrap: anywhere; }
+    .award-rank { color: var(--accent); font-size: .8rem; font-weight: 700; }
+    .award h3 { margin-top: 5px; }
+    .contact-card { padding: 22px; }
+    .footer { margin: 22px 0 0; color: var(--muted); font-size: .8rem; }
+    .toast {
+      position: fixed;
+      z-index: 2;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 8px);
+      max-width: calc(100% - 32px);
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: #182d49;
+      color: #fff;
+      box-shadow: var(--shadow);
+      font-size: .9rem;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 800px) {
+      .topbar { padding: 14px 0; flex-wrap: wrap; gap: 12px; }
+      .navigation { gap: 12px; }
+      .nav-links { gap: 14px; }
+      .award-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .shell { width: calc(100% - 28px); }
+      .topbar { align-items: flex-start; }
+      .navigation { width: 100%; justify-content: space-between; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .8rem; }
+      main { padding-top: 20px; }
+      .hero { padding: 20px; gap: 14px; flex-direction: column; }
+      .avatar { width: 60px; height: 60px; font-size: 1.4rem; }
+      .role { font-size: 1rem; }
+      .section { margin-top: 28px; }
+      .project-grid, .award-grid, .skills-grid { grid-template-columns: 1fr; }
+      .experience { gap: 15px; padding: 16px; align-items: flex-start; }
+      .stat { font-size: 2.2rem; }
+      .project, .award, .contact-card { padding: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">S</span> Sohail</a>
+      <div class="navigation">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="button theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="home">
+    <section class="hero" aria-labelledby="profile-name">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div class="hero-content">
+        <span class="availability">Open to Opportunities</span>
+        <h1 id="profile-name">Sohail</h1>
+        <p class="role">Aspiring Software Engineer | Full-Stack Developer</p>
+        <div class="actions hero-links">
+          <a class="text-link" href="https://www.linkedin.com/in/abdul-sohail-b805a034b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="text-link" href="https://github.com/phoenix234rtseg" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="text-link" href="mailto:sohailabdul383@gmail.com">Email</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <p class="copy">I’m an aspiring software engineer and full-stack developer who enjoys turning ideas into practical software. Through hackathons and competitions, I’ve developed my skills in rapid prototyping, teamwork and problem-solving, building solutions under strict deadlines.</p>
+    </section>
+    <section class="section" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Technical Skills</h2>
+      <div class="skills-grid">
+        <section class="card skill-group" aria-labelledby="frontend-heading">
+          <h3 id="frontend-heading">Frontend</h3>
+          <ul class="skills"><li>JavaScript</li><li>React.js</li><li>HTML5</li><li>CSS3</li></ul>
+        </section>
+        <section class="card skill-group" aria-labelledby="backend-heading">
+          <h3 id="backend-heading">Backend &amp; Databases</h3>
+          <ul class="skills"><li>Python</li><li>FastAPI</li><li>SQL</li><li>MongoDB</li><li>REST APIs</li></ul>
+        </section>
+        <section class="card skill-group" aria-labelledby="tools-heading">
+          <h3 id="tools-heading">Developer Tools</h3>
+          <ul class="skills"><li>Git</li><li>GitHub</li></ul>
+        </section>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Hackathon Experience</h2>
+      <div class="card experience">
+        <span class="stat">8+</span>
+        <p class="copy"><strong>Hackathons participated in</strong><br>Built and presented prototypes with teams under tight time constraints, winning multiple competitions.</p>
+      </div>
+    </section>
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Featured Projects</h2>
+      <div class="project-grid">
+        <article class="card project">
+          <h3>ClearBon</h3>
+          <p class="copy">Blockchain-based carbon credit trading and environmental monitoring platform.</p>
+        </article>
+        <article class="card project">
+          <h3>TripSync</h3>
+          <p class="copy">Travel and tourism platform designed to simplify trip planning and access to travel services.</p>
+        </article>
+        <article class="card project">
+          <h3>RVM</h3>
+          <p class="copy">Smart reverse vending machine using sensors and computer vision to automate bottle detection and recycling.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="achievements" aria-labelledby="achievements-heading">
+      <h2 id="achievements-heading">Achievements</h2>
+      <div class="award-grid">
+        <article class="card award"><span class="award-rank">First Prize</span><h3>HAL 4.0</h3><p class="copy">GAT</p></article>
+        <article class="card award"><span class="award-rank">Second Prize</span><h3>BITM Ideathon</h3></article>
+        <article class="card award"><span class="award-rank">Jury Appreciation Award</span><h3>i-Connect Health Tech</h3><p class="copy">ISB Hyderabad</p></article>
+      </div>
+    </section>
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <div class="card contact-card">
+        <div class="actions">
+          <a class="button" href="https://www.linkedin.com/in/abdul-sohail-b805a034b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="button" href="https://github.com/phoenix234rtseg" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="button" href="mailto:sohailabdul383@gmail.com">Email</a>
+          <button class="button primary" type="button" id="copy-email">Copy email</button>
+        </div>
+      </div>
+    </section>
+    <footer class="footer">Sohail · Developer portfolio</footer>
+  </main>
+  <div class="toast" id="notification" role="status" aria-live="polite"></div>
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const notification = document.getElementById('notification');
+    let notificationTimer;
+
+    function updateThemeControl() {
+      const dark = root.dataset.theme === 'dark';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.textContent = dark ? 'Light mode' : 'Dark mode';
+    }
+    themeToggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('profile-theme', root.dataset.theme); } catch (_) {}
+      updateThemeControl();
+    });
+    updateThemeControl();
+
+    function notify(message) {
+      clearTimeout(notificationTimer);
+      notification.textContent = message;
+      notification.classList.add('visible');
+      notificationTimer = setTimeout(() => notification.classList.remove('visible'), 3000);
+    }
+
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      const email = 'sohailabdul383@gmail.com';
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(email);
+        notify('Email copied to clipboard.');
+      } catch (_) {
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        field.remove();
+        document.getElementById('copy-email').focus();
+        notify(copied ? 'Email copied to clipboard.' : 'Could not copy email. Use the Email button to contact me.');
+      }
+    });
+  </script>
+</body>
+</html>
